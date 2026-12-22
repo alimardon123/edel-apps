@@ -2,14 +2,14 @@ name: Publish the apps
 
 # Builds, tests, signs and publishes Edel OS's own apps on this repository's
 # GitHub Pages, on the first of each month, by the button, and when this file
-# changes. All of the work is edel's own workflow, where the apps are listed.
+# or EXTRA.md, the list of publishes between two months, changes. All of the work is edel's own workflow, where the apps are listed.
 on:
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: [.github/workflows/publish.yml]
+    paths: [.github/workflows/publish.yml, EXTRA.md]
 
 permissions:
   contents: write
