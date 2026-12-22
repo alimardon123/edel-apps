@@ -1,0 +1,22 @@
+name: Publish the apps
+
+# Builds, tests, signs and publishes Edel OS's own apps on this repository's
+# GitHub Pages, on the first of each month, by the button, and when this file
+# changes. All of the work is edel's own workflow, where the apps are listed.
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish.yml]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: alimardon123/edel/.github/workflows/alpine-apps-publish.yml@main
+    secrets: inherit
